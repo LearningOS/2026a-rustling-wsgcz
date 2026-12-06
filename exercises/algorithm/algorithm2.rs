@@ -2,7 +2,6 @@
 	double linked list reverse
 	This problem requires you to reverse a doubly linked list
 */
-// I AM NOT DONE
 
 use std::fmt::{self, Display, Formatter};
 use std::ptr::NonNull;
@@ -73,7 +72,21 @@ impl<T> LinkedList<T> {
         }
     }
 	pub fn reverse(&mut self){
-		// TODO
+		if self.length == 0 {
+            return;
+        }
+        let mut currentNode = self.start;
+        let mut i = 0;
+        while (i != self.length) {
+            unsafe {
+                let ptr = currentNode.unwrap().as_ptr();
+                currentNode = (*ptr).next;
+                std::mem::swap(&mut (*ptr).next, &mut (*ptr).prev);
+            }
+            
+            i += 1;
+        }
+        std::mem::swap(&mut self.start, &mut self.end);
 	}
 }
 

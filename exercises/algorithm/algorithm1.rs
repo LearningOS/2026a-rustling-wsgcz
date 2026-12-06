@@ -2,11 +2,9 @@
 	single linked list merge
 	This problem requires you to merge two ordered singly linked lists into one ordered singly linked list
 */
-// I AM NOT DONE
 
 use std::fmt::{self, Display, Formatter};
 use std::ptr::NonNull;
-use std::vec::*;
 
 #[derive(Debug)]
 struct Node<T> {
@@ -69,13 +67,49 @@ impl<T> LinkedList<T> {
             },
         }
     }
-	pub fn merge(list_a:LinkedList<T>,list_b:LinkedList<T>) -> Self
+	pub fn merge(mut list_a:LinkedList<T>,mut list_b:LinkedList<T>) -> Self where T : Ord + Clone,
 	{
 		//TODO
-		Self {
-            length: 0,
-            start: None,
-            end: None,
+		// Self {
+        //     length: list_a.length + list_b.length,
+        //     start: None,
+        //     end: None,
+        // }
+        if list_a.length == 0 {
+            return list_b
+        } else if list_b.length == 0 {
+            return list_a
+        } else {
+            let mut list = Self::new();
+            let mut index_a = 0;
+            let mut index_b = 0;
+            // let mut current_a = list_a.start;
+            // let mut current_b = list_b.start;
+            while index_a < list_a.length && index_b < list_b.length {
+                let val_a = list_a.get(index_a as i32).unwrap();
+                let val_b = list_b.get(index_b as i32).unwrap();
+                if val_a < val_b {
+                    list.add((*val_a).clone());
+                    index_a += 1;
+                } else {
+                    list.add((*val_b).clone());
+                    index_b += 1;
+                }
+            }
+            if index_a == list_a.length {
+                while index_b < list_b.length {
+                    let val_b = list_b.get(index_b as i32).unwrap();
+                    list.add((*val_b).clone());
+                    index_b += 1;
+                }
+            } else {
+                while index_a < list_a.length {
+                    let val_a = list_a.get(index_a as i32).unwrap();
+                    list.add((*val_a).clone());
+                    index_a += 1;
+                }
+            }
+            list   
         }
 	}
 }
